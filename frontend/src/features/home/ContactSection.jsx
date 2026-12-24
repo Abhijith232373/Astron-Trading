@@ -1,8 +1,11 @@
 import { useState } from 'react'
+import { IMAGES } from '../../assets/assets'
+import { COMPANY } from '../../config/company'
 import { submitQuoteEnquiry } from '../../lib/api'
 import { PRODUCT_PORTFOLIO } from './homeData'
 
 export function ContactSection({ selectedCategory = '', onCategoryChange }) {
+  const [mapZoom, setMapZoom] = useState(1)
   const [form, setForm] = useState({
     name: '',
     company: '',
@@ -41,7 +44,7 @@ export function ContactSection({ selectedCategory = '', onCategoryChange }) {
 
   return (
     <section id="contact" className="bg-surface-alt py-4xl lg:py-5xl">
-      <div className="max-w-7xl mx-auto px-lg lg:px-xl">
+      <div className="max-w-[1680px] mx-auto px-lg lg:px-xl">
         <div className="grid grid-cols-12 gap-xl items-start">
           <div className="col-span-12 lg:col-span-5 flex flex-col gap-lg">
             <div className="flex flex-col gap-sm">
@@ -64,7 +67,7 @@ export function ContactSection({ selectedCategory = '', onCategoryChange }) {
                 <div>
                   <span className="font-label text-label-md text-primary block">Office Address</span>
                   <p className="font-body text-body-sm text-on-surface-variant text-pretty">
-                    Plot # 28, Balaji Nagar, Boduppal, Hyderabad - 500 092, Telangana, INDIA
+                    {COMPANY.address}
                   </p>
                 </div>
               </div>
@@ -78,10 +81,10 @@ export function ContactSection({ selectedCategory = '', onCategoryChange }) {
                 <div>
                   <span className="font-label text-label-md text-primary block">Phone</span>
                   <a
-                    href="tel:+918885556565"
+                    href={COMPANY.phoneHref}
                     className="font-body text-body-sm text-on-surface-variant hover:text-primary tabular-nums"
                   >
-                    +91-888 555 6565
+                    {COMPANY.phoneDisplay}
                   </a>
                 </div>
               </div>
@@ -95,17 +98,17 @@ export function ContactSection({ selectedCategory = '', onCategoryChange }) {
                 <div>
                   <span className="font-label text-label-md text-primary block">Email</span>
                   <a
-                    href="mailto:tradingastron@gmail.com"
+                    href={COMPANY.emailHref}
                     className="font-body text-body-sm text-on-surface-variant hover:text-primary"
                   >
-                    tradingastron@gmail.com
+                    {COMPANY.email}
                   </a>
                 </div>
               </div>
 
               <div className="pt-xs border-t border-outline-variant/40">
                 <a
-                  href="https://wa.me/918885556565"
+                  href={COMPANY.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded border border-whatsapp text-primary bg-surface hover:bg-surface-alt transition-colors duration-state-change shadow-sm"
@@ -121,53 +124,163 @@ export function ContactSection({ selectedCategory = '', onCategoryChange }) {
               </div>
             </div>
 
-            <div className="bg-surface rounded-lg overflow-hidden shadow-[0_8px_30px_rgba(11,42,91,0.06)] border border-outline-variant/50">
-              <div className="relative h-48 bg-surface-container p-lg flex flex-col justify-between overflow-hidden">
-                <svg
-                  className="absolute inset-0 w-full h-full opacity-40 pointer-events-none"
-                  viewBox="0 0 400 200"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
+            <div className="bg-surface rounded-lg overflow-hidden shadow-[0_8px_30px_rgba(11,42,91,0.08)] border border-outline-variant/50 flex flex-col">
+              {/* Large Map Area (380px high) */}
+              <div className="relative h-[380px] bg-surface-container overflow-hidden select-none">
+                <div
+                  className="absolute inset-0 transition-transform duration-state-change ease-state-change origin-center"
+                  style={{ transform: `scale(${mapZoom})` }}
                 >
-                  <path
-                    d="M0 40H400M0 90H400M0 140H400M60 0V200M150 0V200M250 0V200M340 0V200"
-                    stroke="#DDE3EA"
-                    strokeWidth="1"
+                  <img
+                    src={IMAGES.boduppalMap}
+                    alt="Map of Boduppal, Hyderabad showing Astron Trading Co location"
+                    className="w-full h-full object-cover"
                   />
-                  <path
-                    d="M0 120 Q 150 70 400 105"
-                    stroke="#0B2A5B"
-                    strokeWidth="2"
-                    strokeOpacity="0.25"
-                  />
-                  <path
-                    d="M190 0 L 210 200"
-                    stroke="#0B2A5B"
-                    strokeWidth="2"
-                    strokeOpacity="0.2"
-                  />
-                </svg>
-                <div className="relative z-10 flex items-center gap-xs bg-surface px-md py-xs rounded-full shadow-sm border border-outline-variant/60 w-fit">
-                  <span className="material-symbols-outlined text-title-md text-primary" aria-hidden="true">
+                  {/* Subtle Navy Tint (#0B2A5B at 5%) */}
+                  <div className="absolute inset-0 bg-primary/[0.05] pointer-events-none" />
+
+                  {/* Subtle Readable Area & Road Labels */}
+                  <span className="pointer-events-none absolute top-[26%] left-[31%] text-[13px] font-headline font-semibold tracking-wide text-primary bg-surface/85 px-1.5 py-0.5 rounded">
+                    Boduppal
+                  </span>
+                  <span className="pointer-events-none absolute bottom-[22%] left-[12%] text-[11px] font-label font-medium text-on-surface-variant bg-surface/85 px-1.5 py-0.5 rounded">
+                    Uppal
+                  </span>
+                  <span className="pointer-events-none absolute top-[18%] right-[16%] text-[11px] font-label font-medium text-on-surface-variant bg-surface/85 px-1.5 py-0.5 rounded">
+                    Medipally
+                  </span>
+                  <span className="pointer-events-none absolute bottom-[14%] right-[24%] text-[11px] font-label font-medium text-on-surface-variant bg-surface/85 px-1.5 py-0.5 rounded">
+                    Peerzadiguda
+                  </span>
+
+                  {/* Road Name Labels & Highway Shield */}
+                  <span className="pointer-events-none absolute top-[24%] left-[4%] text-[10px] font-label text-on-surface-variant bg-surface/90 px-1.5 py-0.5 rounded">
+                    Boduppal Rd
+                  </span>
+                  <span className="pointer-events-none absolute bottom-[26%] left-[40%] text-[10px] font-label text-on-surface-variant bg-surface/90 px-1.5 py-0.5 rounded">
+                    Balaji Nagar Main Rd
+                  </span>
+                  <div className="pointer-events-none absolute top-[43%] right-[24%] flex items-center gap-1 rotate-[32deg]">
+                    <span className="text-[9px] font-label font-semibold text-primary bg-surface/95 border border-outline-variant px-1.5 py-0.5 rounded shadow-xs">
+                      NH 163
+                    </span>
+                    <span className="text-[10px] font-label text-on-surface-variant bg-surface/90 px-1.5 py-0.5 rounded">
+                      Warangal Hwy
+                    </span>
+                  </div>
+                </div>
+
+                {/* Top-Left: Search-style Location Chip */}
+                <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 bg-surface px-3 py-1.5 rounded-full shadow-[0_2px_10px_rgba(11,42,91,0.12)] border border-outline-variant/60">
+                  <span
+                    className="material-symbols-outlined text-[16px] text-primary"
+                    aria-hidden="true"
+                  >
                     location_on
                   </span>
                   <span className="font-label text-label-sm text-primary">Boduppal, Hyderabad</span>
                 </div>
-                <div className="relative z-10 flex items-center justify-between">
-                  <span className="font-body text-body-sm text-on-surface-variant">
-                    Telangana, INDIA
+
+                {/* Right Side: Zoom Controls (+ / -) & Locate Me */}
+                <div className="absolute top-3 right-3 z-20 flex flex-col items-center gap-2">
+                  <div className="bg-surface rounded-lg shadow-[0_2px_10px_rgba(11,42,91,0.12)] border border-outline-variant/60 flex flex-col overflow-hidden">
+                    <button
+                      type="button"
+                      aria-label="Zoom in"
+                      onClick={() => setMapZoom((z) => Math.min(1.4, +(z + 0.15).toFixed(2)))}
+                      className="w-8 h-8 flex items-center justify-center text-primary hover:bg-surface-alt transition-colors duration-state-change border-b border-outline-variant/60 cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                        add
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Zoom out"
+                      onClick={() => setMapZoom((z) => Math.max(1, +(z - 0.15).toFixed(2)))}
+                      className="w-8 h-8 flex items-center justify-center text-primary hover:bg-surface-alt transition-colors duration-state-change cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                        remove
+                      </span>
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="Center map on location"
+                    onClick={() => setMapZoom(1)}
+                    className="w-8 h-8 rounded-full bg-surface shadow-[0_2px_10px_rgba(11,42,91,0.12)] border border-outline-variant/60 flex items-center justify-center text-primary hover:bg-surface-alt transition-colors duration-state-change cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                      my_location
+                    </span>
+                  </button>
+                </div>
+
+                {/* Center: Label Bubble + Large Navy Map Pin */}
+                <div className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none pb-4">
+                  <div className="relative bg-surface px-3.5 py-2 rounded-lg shadow-[0_6px_18px_rgba(11,42,91,0.16)] border border-outline-variant/60 text-center mb-2">
+                    <p className="font-headline font-bold text-[12px] text-primary leading-tight tracking-tight">
+                      {COMPANY.name}
+                    </p>
+                    <p className="font-body text-[11px] text-on-surface-variant leading-tight mt-0.5">
+                      Boduppal, Hyderabad
+                    </p>
+                    <span className="absolute left-1/2 -bottom-1.5 -translate-x-1/2 w-3 h-3 bg-surface border-r border-b border-outline-variant/60 rotate-45" />
+                  </div>
+                  <svg
+                    className="w-10 h-12 drop-shadow-[0_6px_12px_rgba(11,42,91,0.35)]"
+                    viewBox="0 0 36 44"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M18 0C8.06 0 0 8.06 0 18C0 30.75 18 44 18 44C18 44 36 30.75 36 18C36 8.06 27.94 0 18 0Z"
+                      fill="#0B2A5B"
+                    />
+                    <circle cx="18" cy="18" r="6.5" fill="#FFFFFF" />
+                  </svg>
+                </div>
+
+                {/* Bottom-Left: Map Data Attribution */}
+                <span className="absolute bottom-2 left-3 z-20 text-[10px] font-body text-on-surface-variant bg-surface/90 px-1.5 py-0.5 rounded">
+                  Map data
+                </span>
+              </div>
+
+              {/* Bottom Bar (16px padding) */}
+              <div className="bg-surface p-4 border-t border-outline-variant/50 flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+                <div className="flex items-start gap-xs">
+                  <span
+                    className="material-symbols-outlined text-title-md text-primary shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  >
+                    location_on
                   </span>
+                  <p className="font-body text-body-sm text-primary text-pretty">
+                    {COMPANY.shortAddress}
+                  </p>
+                </div>
+                <div className="flex items-center gap-md shrink-0">
                   <a
-                    href="https://maps.google.com/?q=Balaji+Nagar+Boduppal+Hyderabad+500092"
+                    href={COMPANY.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-xs px-md py-xs rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-hover transition-colors duration-state-change"
+                    className="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-hover transition-colors duration-state-change shrink-0"
                   >
-                    <span>Open Map</span>
+                    <span>Get Directions</span>
                     <span className="material-symbols-outlined text-label-md" aria-hidden="true">
-                      open_in_new
+                      arrow_forward
                     </span>
+                  </a>
+                  <a
+                    href={COMPANY.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-label text-label-sm text-primary hover:underline whitespace-nowrap"
+                  >
+                    View larger map
                   </a>
                 </div>
               </div>

@@ -11,23 +11,37 @@ export function CategoryPageLayout({
   activeProductKey,
   heroImage,
   heroAlt,
+  heroOverlayClass = 'bg-primary/85',
   breadcrumbLabel,
   title,
   subtitle,
+  primaryCtaLabel = 'Enquire About This Category',
+  secondaryCtaLabel = 'Browse Range',
+  secondaryCtaHref = '#products-grid',
   gridSubtitle,
   products,
+  gridExtra,
+  gridFooterNote,
+  afterGridSection,
   enquiryHeading,
   enquiryDescription,
   selectLabel,
   selectPlaceholder,
+  destinationLabel = 'Destination Port / Volume',
   destinationPlaceholder,
   categoryGroup,
+  customEnquirySection,
+  onSelectProduct,
 }) {
   const [selectedProduct, setSelectedProduct] = useState('')
   const [toastMsg, setToastMsg] = useState('')
 
   function handleEnquireClick(productTitle) {
-    setSelectedProduct(productTitle)
+    if (onSelectProduct) {
+      onSelectProduct(productTitle)
+    } else {
+      setSelectedProduct(productTitle)
+    }
     const el = document.getElementById('enquiry')
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' })
@@ -52,10 +66,10 @@ export function CategoryPageLayout({
             alt={heroAlt}
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-primary/85" />
+          <div className={`absolute inset-0 ${heroOverlayClass}`} />
           <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-primary/55 to-transparent pointer-events-none z-[5]" />
 
-          <div className="relative z-10 max-w-7xl mx-auto px-lg lg:px-xl pt-32 pb-4xl lg:pt-36 lg:pb-5xl">
+          <div className="relative z-10 max-w-[1680px] mx-auto px-lg lg:px-xl pt-32 pb-4xl lg:pt-36 lg:pb-5xl">
             <div className="grid grid-cols-12 gap-lg">
               <div className="col-span-12 lg:col-span-9 flex flex-col gap-md">
                 <nav aria-label="Breadcrumb" className="flex items-center gap-xs text-on-primary/80">
@@ -92,16 +106,16 @@ export function CategoryPageLayout({
                     href="#enquiry"
                     className="inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-gold-accent text-on-gold-accent hover:bg-gold-hover transition-colors duration-state-change ease-state-change shadow-md"
                   >
-                    <span className="font-label text-label-lg">Enquire About This Category</span>
+                    <span className="font-label text-label-lg">{primaryCtaLabel}</span>
                     <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                       arrow_forward
                     </span>
                   </a>
                   <a
-                    href="#products-grid"
+                    href={secondaryCtaHref}
                     className="inline-flex items-center justify-center gap-sm px-xl py-md rounded border border-on-primary text-on-primary hover:bg-surface/10 transition-colors duration-state-change ease-state-change"
                   >
-                    <span className="font-label text-label-lg">Browse Range</span>
+                    <span className="font-label text-label-lg">{secondaryCtaLabel}</span>
                   </a>
                 </div>
               </div>
@@ -111,7 +125,7 @@ export function CategoryPageLayout({
 
         {/* PRODUCT CARDS GRID */}
         <section id="products-grid" className="bg-surface-alt py-4xl lg:py-5xl">
-          <div className="max-w-7xl mx-auto px-lg lg:px-xl flex flex-col gap-2xl">
+          <div className="max-w-[1680px] mx-auto px-lg lg:px-xl flex flex-col gap-2xl">
             <div className="max-w-2xl flex flex-col gap-sm">
               <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary text-balance">
                 Export Product Range
@@ -161,20 +175,33 @@ export function CategoryPageLayout({
                 </article>
               ))}
             </div>
+
+            {gridExtra}
+
+            {gridFooterNote && (
+              <p className="font-body text-body-md text-primary font-medium text-center pt-sm">
+                {gridFooterNote}
+              </p>
+            )}
           </div>
         </section>
 
-        <EnquiryStrip
-          heading={enquiryHeading}
-          description={enquiryDescription}
-          selectLabel={selectLabel}
-          selectPlaceholder={selectPlaceholder}
-          options={products.map((p) => p.title)}
-          destinationPlaceholder={destinationPlaceholder}
-          selectedProduct={selectedProduct}
-          onProductChange={setSelectedProduct}
-          categoryGroup={categoryGroup}
-        />
+        {afterGridSection}
+
+        {customEnquirySection || (
+          <EnquiryStrip
+            heading={enquiryHeading}
+            description={enquiryDescription}
+            selectLabel={selectLabel}
+            selectPlaceholder={selectPlaceholder}
+            options={products.map((p) => p.title)}
+            destinationLabel={destinationLabel}
+            destinationPlaceholder={destinationPlaceholder}
+            selectedProduct={selectedProduct}
+            onProductChange={setSelectedProduct}
+            categoryGroup={categoryGroup}
+          />
+        )}
       </main>
 
       <Footer activeProduct={activeProductKey} onSocialClick={showToast} />

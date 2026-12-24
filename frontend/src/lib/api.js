@@ -15,7 +15,6 @@ function isValidEmail(email) {
 
 /**
  * MOCK API: Submit main Home "Request a Quote" enquiry form.
- * @param {{ name: string, company: string, email: string, phone: string, country: string, product: string, quantity: string, message: string }} payload
  */
 export async function submitQuoteEnquiry(payload) {
   await wait(MOCK_DELAY_MS)
@@ -54,8 +53,43 @@ export async function submitQuoteEnquiry(payload) {
 }
 
 /**
- * MOCK API: Submit category-specific enquiry form (Sea & Aquatic Foods / Horticultural Products).
- * @param {{ name: string, email: string, product: string, destination: string, categoryGroup: string }} payload
+ * MOCK API: Submit Steel Straps 7-field enquiry form.
+ */
+export async function submitSteelEnquiry(payload) {
+  await wait(MOCK_DELAY_MS)
+
+  if (!payload.name?.trim()) {
+    throw new Error('Please enter your full name.')
+  }
+  if (!payload.company?.trim()) {
+    throw new Error('Please enter your company name.')
+  }
+  if (!payload.email?.trim() || !isValidEmail(payload.email)) {
+    throw new Error('Please enter a valid email address.')
+  }
+  if (!payload.phone?.trim()) {
+    throw new Error('Please enter your phone number.')
+  }
+  if (!payload.country?.trim()) {
+    throw new Error('Please enter your destination country.')
+  }
+  if (!payload.quantity?.trim()) {
+    throw new Error('Please enter the required quantity.')
+  }
+  if (!payload.message?.trim()) {
+    throw new Error('Please share your strap dimensions and requirements.')
+  }
+
+  return {
+    ok: true,
+    mock: true,
+    referenceId: `AT-${Date.now().toString().slice(-6)}`,
+    message: 'Thank you for your enquiry. Our steel strapping export desk will respond shortly.',
+  }
+}
+
+/**
+ * MOCK API: Submit category-specific enquiry form.
  */
 export async function submitCategoryEnquiry(payload) {
   await wait(MOCK_DELAY_MS)
@@ -73,13 +107,20 @@ export async function submitCategoryEnquiry(payload) {
     throw new Error('Please specify your destination port or order volume.')
   }
 
+  const deskLabelMap = {
+    steel: 'steel strapping',
+    fertilizers: 'agricultural',
+    nutrition: 'nutrition and healthcare',
+    seafood: 'seafood',
+    horticulture: 'horticultural',
+    agrifoods: 'processed and agri foods',
+  }
+  const deskLabel = deskLabelMap[payload.categoryGroup] || 'export'
+
   return {
     ok: true,
     mock: true,
     referenceId: `AT-${Date.now().toString().slice(-6)}`,
-    message:
-      payload.categoryGroup === 'seafood'
-        ? 'Thank you for your enquiry. Our seafood export desk will respond shortly.'
-        : 'Thank you for your enquiry. Our spices & dry fruits export desk will respond shortly.',
+    message: `Thank you for your enquiry. Our ${deskLabel} export desk will respond shortly.`,
   }
 }

@@ -30,7 +30,7 @@ export function Navbar({ activeKey = 'home', quoteHref = '/#contact' }) {
         scrolled ? 'bg-surface shadow-[0_4px_20px_rgba(11,42,91,0.08)]' : ''
       }`}
     >
-      <div className="max-w-7xl mx-auto px-lg lg:px-xl h-20 flex items-center justify-between gap-md lg:gap-lg">
+      <div className="max-w-[1680px] mx-auto px-lg lg:px-xl h-20 flex items-center justify-between gap-md lg:gap-lg">
         <Link
           to="/#home"
           className={`flex items-center gap-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 rounded ${

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { IMAGES } from '../assets/assets'
+import { COMPANY } from '../config/company'
 
 export function Footer({ activeProduct = '', onSocialClick }) {
   function handleSocial(e, network) {
@@ -12,7 +13,7 @@ export function Footer({ activeProduct = '', onSocialClick }) {
   return (
     <>
       <footer className="bg-primary text-on-primary pt-4xl pb-xl border-t border-on-primary/15">
-        <div className="max-w-7xl mx-auto px-lg lg:px-xl flex flex-col gap-2xl">
+        <div className="max-w-[1680px] mx-auto px-lg lg:px-xl flex flex-col gap-2xl">
           <div className="grid grid-cols-12 gap-xl">
             <div className="col-span-12 lg:col-span-4 flex flex-col gap-md items-start">
               <div className="bg-surface rounded-lg p-4 inline-flex items-center justify-center shrink-0">
@@ -23,11 +24,10 @@ export function Footer({ activeProduct = '', onSocialClick }) {
                 />
               </div>
               <span className="font-label text-label-md text-on-primary">
-                One World, One Standard
+                {COMPANY.tagline}
               </span>
               <p className="font-body text-body-sm text-on-primary/80 max-w-xs text-pretty">
-                India-based export and international trading company connecting quality industrial,
-                agricultural, food, and healthcare products to global markets.
+                {COMPANY.description}
               </p>
               <div className="flex items-center gap-md pt-xs">
                 <a
@@ -84,13 +84,28 @@ export function Footer({ activeProduct = '', onSocialClick }) {
 
             <div className="col-span-6 lg:col-span-3 flex flex-col gap-sm">
               <h3 className="font-title text-title-md text-on-primary mb-xs">Products</h3>
-              <Link to="/#cat-steel" className="font-body text-body-sm text-on-primary/80 hover:text-gold-accent">
+              <Link
+                to="/steel-straps"
+                className={`font-body text-body-sm hover:text-gold-accent ${
+                  activeProduct === 'steel' ? 'text-gold-accent' : 'text-on-primary/80'
+                }`}
+              >
                 High Tensile Steel Straps
               </Link>
-              <Link to="/#cat-fertilizers" className="font-body text-body-sm text-on-primary/80 hover:text-gold-accent">
+              <Link
+                to="/fertilizers-agri-inputs"
+                className={`font-body text-body-sm hover:text-gold-accent ${
+                  activeProduct === 'fertilizers' ? 'text-gold-accent' : 'text-on-primary/80'
+                }`}
+              >
                 Fertilizers &amp; Agri Inputs
               </Link>
-              <Link to="/#cat-nutrition" className="font-body text-body-sm text-on-primary/80 hover:text-gold-accent">
+              <Link
+                to="/nutrition-healthcare"
+                className={`font-body text-body-sm hover:text-gold-accent ${
+                  activeProduct === 'nutrition' ? 'text-gold-accent' : 'text-on-primary/80'
+                }`}
+              >
                 Nutrition &amp; Healthcare
               </Link>
               <Link
@@ -109,7 +124,12 @@ export function Footer({ activeProduct = '', onSocialClick }) {
               >
                 Horticultural Products
               </Link>
-              <Link to="/#cat-agrifoods" className="font-body text-body-sm text-on-primary/80 hover:text-gold-accent">
+              <Link
+                to="/processed-agri-foods"
+                className={`font-body text-body-sm hover:text-gold-accent ${
+                  activeProduct === 'agrifoods' ? 'text-gold-accent' : 'text-on-primary/80'
+                }`}
+              >
                 Processed &amp; Agri Foods
               </Link>
             </div>
@@ -117,33 +137,33 @@ export function Footer({ activeProduct = '', onSocialClick }) {
             <div className="col-span-12 lg:col-span-3 flex flex-col gap-sm">
               <h3 className="font-title text-title-md text-on-primary mb-xs">Contact</h3>
               <p className="font-body text-body-sm text-on-primary/80 text-pretty">
-                Plot # 28, Balaji Nagar, Boduppal, Hyderabad - 500 092, Telangana, INDIA
+                {COMPANY.address}
               </p>
               <a
-                href="tel:+918885556565"
+                href={COMPANY.phoneHref}
                 className="font-body text-body-sm text-on-primary/80 hover:text-gold-accent tabular-nums"
               >
-                +91-888 555 6565
+                {COMPANY.phoneDisplay}
               </a>
               <a
-                href="mailto:tradingastron@gmail.com"
+                href={COMPANY.emailHref}
                 className="font-body text-body-sm text-on-primary/80 hover:text-gold-accent"
               >
-                tradingastron@gmail.com
+                {COMPANY.email}
               </a>
             </div>
           </div>
 
           <div className="pt-lg border-t border-on-primary/15 flex flex-col sm:flex-row items-center justify-between gap-sm">
             <p className="font-body text-body-sm text-on-primary/70">
-              © 2026 ASTRON TRADING CO. All rights reserved.
+              {COMPANY.copyright}
             </p>
           </div>
         </div>
       </footer>
 
       <a
-        href="https://wa.me/918885556565"
+        href={COMPANY.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Astron Trading Co on WhatsApp"

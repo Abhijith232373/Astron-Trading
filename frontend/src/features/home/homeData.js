@@ -35,7 +35,7 @@ export const PRODUCT_PORTFOLIO = [
     image: IMAGES.prodSteelStraps,
     alt: 'High tensile steel strapping coils',
     tags: ['High strength', 'Durable', 'Reliable performance'],
-    route: null,
+    route: '/steel-straps',
   },
   {
     id: 'cat-fertilizers',
@@ -44,7 +44,7 @@ export const PRODUCT_PORTFOLIO = [
     image: IMAGES.prodFertilizers,
     alt: 'Fertilizer granules in export sacks',
     tags: ['Urea', 'DAP and NPK', 'Organic and bio-fertilizers', 'Micronutrients'],
-    route: null,
+    route: '/fertilizers-agri-inputs',
   },
   {
     id: 'cat-nutrition',
@@ -53,7 +53,7 @@ export const PRODUCT_PORTFOLIO = [
     image: IMAGES.prodNutrition,
     alt: 'Nutraceutical bottles, tablets and capsules',
     tags: ['Vitamins and minerals', 'Sports nutrition', 'Immunity support', 'Tablets and capsules'],
-    route: null,
+    route: '/nutrition-healthcare',
   },
   {
     id: 'cat-seafood',
@@ -80,7 +80,7 @@ export const PRODUCT_PORTFOLIO = [
     image: IMAGES.prodAgriFoods,
     alt: 'Basmati rice, pulses, lentils and edible oils',
     tags: ['Rice', 'Pulses', 'Edible oils', 'Pickles and ready-to-eat'],
-    route: null,
+    route: '/processed-agri-foods',
   },
 ]
 
@@ -93,6 +93,29 @@ export const MOSAIC_IMAGES = [
   { src: IMAGES.mosaicContainers, alt: 'Stacked shipping containers' },
   { src: IMAGES.aboutPortShip, alt: 'Port gantry cranes and vessel' },
   { src: IMAGES.mosaicCargoPlane, alt: 'Cargo freighter aircraft' },
+]
+
+export const PACKAGING_QUALITY_CARDS = [
+  {
+    icon: 'fact_check',
+    title: 'Inspection',
+    description: 'Quality checks before dispatch',
+  },
+  {
+    icon: 'inventory_2',
+    title: 'Protective Packing',
+    description: 'Packing chosen for the product and journey',
+  },
+  {
+    icon: 'description',
+    title: 'Labelling and Documents',
+    description: 'Correct labelling and export paperwork',
+  },
+  {
+    icon: 'sell',
+    title: 'Custom and Private Label',
+    description: 'Packaging options on request, subject to product and market requirements',
+  },
 ]
 
 export const WHY_CHOOSE_US = [

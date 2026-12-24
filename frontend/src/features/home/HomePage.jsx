@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { IMAGES } from '../../assets/assets'
+import { COMPANY } from '../../config/company'
 import { Navbar } from '../../components/Navbar'
 import { Footer } from '../../components/Footer'
 import { PageMeta } from '../../components/PageMeta'
@@ -9,6 +10,7 @@ import {
   FAQ_ITEMS,
   HOW_WE_WORK,
   MOSAIC_IMAGES,
+  PACKAGING_QUALITY_CARDS,
   PRODUCT_PORTFOLIO,
   QUICK_LINKS,
   WHY_CHOOSE_US,
@@ -75,7 +77,7 @@ export function HomePage() {
               <circle cx="1080" cy="140" r="4" fill="#F5A623" />
             </svg>
 
-            <div className="relative z-10 max-w-7xl mx-auto px-lg lg:px-xl pt-32 pb-5xl lg:pt-36 lg:pb-5xl">
+            <div className="relative z-10 max-w-[1680px] mx-auto px-lg lg:px-xl pt-32 pb-5xl lg:pt-36 lg:pb-5xl">
               <div className="grid grid-cols-12 gap-lg">
                 <div className="col-span-12 lg:col-span-9 flex flex-col gap-lg">
                   <p className="font-label text-label-md text-gold-accent uppercase tracking-widest">
@@ -111,7 +113,7 @@ export function HomePage() {
 
           {/* White Overlapping Strip: 4 Quick Links */}
           <div className="bg-surface pb-xl">
-            <div className="max-w-7xl mx-auto px-lg lg:px-xl">
+            <div className="max-w-[1680px] mx-auto px-lg lg:px-xl">
               <div className="relative z-20 -mt-10 bg-surface rounded-lg shadow-[0_12px_36px_rgba(11,42,91,0.10)] border border-outline-variant/60 p-md lg:p-lg">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
                   {QUICK_LINKS.map((item) => (
@@ -143,7 +145,7 @@ export function HomePage() {
 
         {/* 3. ABOUT US (WHITE BACKGROUND) */}
         <section id="about" className="bg-surface py-4xl lg:py-5xl">
-          <div className="max-w-7xl mx-auto px-lg lg:px-xl flex flex-col gap-2xl">
+          <div className="max-w-[1680px] mx-auto px-lg lg:px-xl flex flex-col gap-2xl">
             <div className="grid grid-cols-12 gap-xl items-center">
               <div className="col-span-12 lg:col-span-6 flex flex-col gap-md">
                 <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary text-balance">
@@ -204,7 +206,7 @@ export function HomePage() {
 
         {/* 4. OUR PRODUCT PORTFOLIO (LIGHT BLUE BACKGROUND) */}
         <section id="products" className="bg-surface-alt py-4xl lg:py-5xl">
-          <div className="max-w-7xl mx-auto px-lg lg:px-xl flex flex-col gap-2xl">
+          <div className="max-w-[1680px] mx-auto px-lg lg:px-xl flex flex-col gap-2xl">
             <div className="max-w-2xl flex flex-col gap-sm">
               <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary text-balance">
                 Our Product Portfolio
@@ -288,7 +290,7 @@ export function HomePage() {
           aria-label="Export Commodity and Logistics Gallery"
           className="bg-surface py-2xl border-b border-outline-variant/40"
         >
-          <div className="max-w-7xl mx-auto px-lg lg:px-xl">
+          <div className="max-w-[1680px] mx-auto px-lg lg:px-xl">
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-md">
               {MOSAIC_IMAGES.map((img, idx) => (
                 <div key={idx} className="rounded-lg overflow-hidden aspect-square shadow-sm">
@@ -299,9 +301,59 @@ export function HomePage() {
           </div>
         </section>
 
+        {/* 5B. PACKAGING & QUALITY (LIGHT BLUE #EEF4FB BACKGROUND) */}
+        <section id="packaging-quality" className="bg-surface-alt py-4xl lg:py-5xl">
+          <div className="max-w-[1680px] mx-auto px-lg lg:px-xl flex flex-col gap-2xl">
+            <div className="grid grid-cols-12 gap-xl items-center">
+              <div className="col-span-12 lg:col-span-6 flex flex-col gap-md">
+                <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary text-balance">
+                  Packaging &amp; Quality
+                </h2>
+                <p className="font-body text-body-lg text-on-surface-variant text-pretty">
+                  We coordinate packing and quality checks to suit each product and destination
+                  market, so goods arrive in good condition.
+                </p>
+              </div>
+              <div className="col-span-12 lg:col-span-6">
+                <div className="rounded-lg overflow-hidden shadow-[0_8px_30px_rgba(11,42,91,0.08)] border border-outline-variant/50">
+                  <img
+                    src={IMAGES.packagingWarehouse}
+                    alt="Export cartons and pallets being stretch-wrapped in a clean warehouse with container loading in the background"
+                    className="w-full h-64 lg:h-72 object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+              {PACKAGING_QUALITY_CARDS.map((card) => (
+                <article
+                  key={card.title}
+                  className="bg-surface rounded-lg p-lg shadow-[0_8px_30px_rgba(11,42,91,0.06)] border border-outline-variant/50 flex flex-col gap-sm h-full"
+                >
+                  <span className="w-11 h-11 rounded-md bg-surface-alt text-primary flex items-center justify-center shrink-0">
+                    <span className="material-symbols-outlined text-headline-md" aria-hidden="true">
+                      {card.icon}
+                    </span>
+                  </span>
+                  <h3 className="font-title text-title-md text-primary">{card.title}</h3>
+                  <p className="font-body text-body-sm text-on-surface-variant text-pretty">
+                    {card.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            <p className="font-body text-body-sm text-on-surface-variant text-pretty">
+              Packaging specifications, certifications and compliance documents are confirmed product
+              by product and shipment by shipment.
+            </p>
+          </div>
+        </section>
+
         {/* 6. WHY CHOOSE US (WHITE BACKGROUND) */}
         <section id="why-us" className="bg-surface py-4xl lg:py-5xl">
-          <div className="max-w-7xl mx-auto px-lg lg:px-xl flex flex-col gap-2xl">
+          <div className="max-w-[1680px] mx-auto px-lg lg:px-xl flex flex-col gap-2xl">
             <div className="max-w-2xl flex flex-col gap-sm">
               <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary text-balance">
                 Why Choose Us
@@ -335,7 +387,7 @@ export function HomePage() {
 
         {/* 7. HOW WE WORK (LIGHT BLUE BACKGROUND) */}
         <section className="bg-surface-alt py-4xl lg:py-5xl">
-          <div className="max-w-7xl mx-auto px-lg lg:px-xl flex flex-col gap-2xl">
+          <div className="max-w-[1680px] mx-auto px-lg lg:px-xl flex flex-col gap-2xl">
             <div className="max-w-2xl flex flex-col gap-sm">
               <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary text-balance">
                 How We Work
@@ -381,7 +433,7 @@ export function HomePage() {
 
         {/* 8. FAQ (WHITE BACKGROUND) */}
         <section className="bg-surface py-4xl lg:py-5xl">
-          <div className="max-w-7xl mx-auto px-lg lg:px-xl">
+          <div className="max-w-[1680px] mx-auto px-lg lg:px-xl">
             <div className="grid grid-cols-12 gap-xl">
               <div className="col-span-12 lg:col-span-4 flex flex-col gap-sm">
                 <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary text-balance">
@@ -432,7 +484,7 @@ export function HomePage() {
 
         {/* 10. CLOSING CTA BAND */}
         <section className="bg-primary text-on-primary py-3xl lg:py-4xl border-b border-on-primary/15">
-          <div className="max-w-7xl mx-auto px-lg lg:px-xl flex flex-col lg:flex-row items-center justify-between gap-xl text-center lg:text-left">
+          <div className="max-w-[1680px] mx-auto px-lg lg:px-xl flex flex-col lg:flex-row items-center justify-between gap-xl text-center lg:text-left">
             <div className="flex flex-col gap-xs">
               <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-primary text-balance">
                 Ready to source from India?
@@ -449,7 +501,7 @@ export function HomePage() {
                 <span className="font-label text-label-lg">Get a Quote</span>
               </a>
               <a
-                href="https://wa.me/918885556565"
+                href={COMPANY.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-sm px-xl py-md rounded border border-on-primary text-on-primary hover:bg-surface/10 transition-colors duration-state-change ease-state-change"

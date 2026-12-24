@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { COMPANY } from '../config/company'
 import { submitCategoryEnquiry } from '../lib/api'
 
 export function EnquiryStrip({
@@ -7,6 +8,7 @@ export function EnquiryStrip({
   selectLabel = 'Product Line',
   selectPlaceholder,
   options,
+  destinationLabel = 'Destination Port / Volume',
   destinationPlaceholder,
   selectedProduct = '',
   onProductChange,
@@ -42,7 +44,7 @@ export function EnquiryStrip({
 
   return (
     <section id="enquiry" className="bg-primary text-on-primary py-4xl">
-      <div className="max-w-7xl mx-auto px-lg lg:px-xl">
+      <div className="max-w-[1680px] mx-auto px-lg lg:px-xl">
         <div className="grid grid-cols-12 gap-xl items-center">
           <div className="col-span-12 lg:col-span-5 flex flex-col gap-md">
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-primary text-balance">
@@ -51,7 +53,7 @@ export function EnquiryStrip({
             <p className="font-body text-body-md text-on-primary/85 text-pretty">{description}</p>
             <div className="flex flex-wrap items-center gap-md pt-xs">
               <a
-                href="https://wa.me/918885556565"
+                href={COMPANY.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-surface text-primary hover:bg-surface-alt transition-colors duration-state-change"
@@ -119,7 +121,7 @@ export function EnquiryStrip({
 
                 <label className="flex flex-col gap-xs">
                   <span className="font-label text-label-md text-primary">
-                    Destination Port / Volume
+                    {destinationLabel}
                   </span>
                   <input
                     type="text"
@@ -147,7 +149,7 @@ export function EnquiryStrip({
                   </span>
                 </button>
                 <span className="font-body text-body-sm text-on-surface-variant">
-                  Direct desk: +91-888 555 6565
+                  Direct desk: {COMPANY.phoneDisplay}
                 </span>
               </div>
 
