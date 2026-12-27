@@ -1,5 +1,7 @@
 [build]
-  command = "npm run build && ([ \"$NETLIFY\" = \"true\" ] && echo '/* /index.html 200' > dist/_redirects || true)"
+  # CLI deploys run this command without installing dependencies first, so
+  # install them when they are missing.
+  command = "([ -x node_modules/.bin/vite ] || npm ci --include=dev) && npm run build && ([ \"$NETLIFY\" = \"true\" ] && echo '/* /index.html 200' > dist/_redirects || true)"
   publish = "dist"
 
 [build.environment]

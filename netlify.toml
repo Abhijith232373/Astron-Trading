@@ -1,0 +1,4 @@
+# The app lives in frontend/. Netlify reads this file first, then applies the
+# build settings in frontend/netlify.toml.
+[build]
+  base = "frontend"
