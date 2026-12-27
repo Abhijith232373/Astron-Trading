@@ -3,10 +3,10 @@ import { IMAGES } from '../assets/assets'
 import { COMPANY } from '../config/company'
 
 export function Footer({ activeProduct = '', onSocialClick }) {
-  function handleSocial(e, network) {
-    e.preventDefault()
-    if (onSocialClick) {
-      onSocialClick(network)
+  function handleSocial(e, network, url) {
+    if (!url) {
+      e.preventDefault()
+      onSocialClick?.(network)
     }
   }
 
@@ -31,8 +31,10 @@ export function Footer({ activeProduct = '', onSocialClick }) {
               </p>
               <div className="flex items-center gap-md pt-xs">
                 <a
-                  href="#linkedin"
-                  onClick={(e) => handleSocial(e, 'LinkedIn')}
+                  href={COMPANY.social.linkedin || '#linkedin'}
+                  target={COMPANY.social.linkedin ? '_blank' : undefined}
+                  rel={COMPANY.social.linkedin ? 'noopener noreferrer' : undefined}
+                  onClick={(e) => handleSocial(e, 'LinkedIn', COMPANY.social.linkedin)}
                   aria-label="LinkedIn"
                   className="w-9 h-9 rounded-full bg-primary-hover flex items-center justify-center text-on-primary hover:bg-gold-accent hover:text-on-gold-accent transition-colors duration-state-change"
                 >
@@ -41,8 +43,10 @@ export function Footer({ activeProduct = '', onSocialClick }) {
                   </svg>
                 </a>
                 <a
-                  href="#instagram"
-                  onClick={(e) => handleSocial(e, 'Instagram')}
+                  href={COMPANY.social.instagram || '#instagram'}
+                  target={COMPANY.social.instagram ? '_blank' : undefined}
+                  rel={COMPANY.social.instagram ? 'noopener noreferrer' : undefined}
+                  onClick={(e) => handleSocial(e, 'Instagram', COMPANY.social.instagram)}
                   aria-label="Instagram"
                   className="w-9 h-9 rounded-full bg-primary-hover flex items-center justify-center text-on-primary hover:bg-gold-accent hover:text-on-gold-accent transition-colors duration-state-change"
                 >
@@ -51,8 +55,10 @@ export function Footer({ activeProduct = '', onSocialClick }) {
                   </svg>
                 </a>
                 <a
-                  href="#facebook"
-                  onClick={(e) => handleSocial(e, 'Facebook')}
+                  href={COMPANY.social.facebook || '#facebook'}
+                  target={COMPANY.social.facebook ? '_blank' : undefined}
+                  rel={COMPANY.social.facebook ? 'noopener noreferrer' : undefined}
+                  onClick={(e) => handleSocial(e, 'Facebook', COMPANY.social.facebook)}
                   aria-label="Facebook"
                   className="w-9 h-9 rounded-full bg-primary-hover flex items-center justify-center text-on-primary hover:bg-gold-accent hover:text-on-gold-accent transition-colors duration-state-change"
                 >

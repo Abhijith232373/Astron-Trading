@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { COMPANY } from '../config/company'
 import { submitCategoryEnquiry } from '../lib/api'
 
@@ -14,16 +14,28 @@ export function EnquiryStrip({
   onProductChange,
   categoryGroup,
 }) {
+  const [formLoadedAt, setFormLoadedAt] = useState(() => Date.now())
   const [form, setForm] = useState({
     name: '',
     email: '',
     destination: '',
+    website: '',
   })
   const [status, setStatus] = useState('idle') // idle | loading | success | error
   const [feedback, setFeedback] = useState('')
 
+  useEffect(() => {
+    if (status !== 'success') return undefined
+    const timer = setTimeout(() => {
+      setStatus('idle')
+      setFeedback('')
+    }, 10000)
+    return () => clearTimeout(timer)
+  }, [status])
+
   async function handleSubmit(e) {
     e.preventDefault()
+    if (status === 'loading') return
     setStatus('loading')
     setFeedback('')
     try {
@@ -31,11 +43,13 @@ export function EnquiryStrip({
         ...form,
         product: selectedProduct,
         categoryGroup,
+        formLoadedAt,
       })
       setStatus('success')
       setFeedback(res.message)
-      setForm({ name: '', email: '', destination: '' })
+      setForm({ name: '', email: '', destination: '', website: '' })
       onProductChange?.('')
+      setFormLoadedAt(Date.now())
     } catch (err) {
       setStatus('error')
       setFeedback(err.message || 'Unable to submit enquiry. Please try again.')
@@ -72,6 +86,16 @@ export function EnquiryStrip({
               noValidate
               className="bg-surface text-on-surface rounded-lg p-xl shadow-[0_12px_36px_rgba(0,0,0,0.18)] flex flex-col gap-md"
             >
+              <input
+                type="text"
+                name="website"
+                value={form.website}
+                onChange={(e) => setForm({ ...form, website: e.target.value })}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
                 <label className="flex flex-col gap-xs">
                   <span className="font-label text-label-md text-primary">Name</span>

@@ -17,3 +17,27 @@
 [hidden] {
   display: none !important;
 }
+
+@keyframes mosaic-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-mosaic-marquee {
+  animation: mosaic-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-mosaic-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mosaic-marquee {
+    animation: none;
+  }
+}

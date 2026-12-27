@@ -72,7 +72,7 @@ export function CategoryPageLayout({
           <div className="relative z-10 max-w-[1680px] mx-auto px-lg lg:px-xl pt-32 pb-4xl lg:pt-36 lg:pb-5xl">
             <div className="grid grid-cols-12 gap-lg">
               <div className="col-span-12 lg:col-span-9 flex flex-col gap-md">
-                <nav aria-label="Breadcrumb" className="flex items-center gap-xs text-on-primary/80">
+                <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-xs text-on-primary/80">
                   <Link
                     to="/#home"
                     className="font-label text-label-md hover:text-gold-accent transition-colors duration-state-change"

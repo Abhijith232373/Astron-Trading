@@ -288,15 +288,32 @@ export function HomePage() {
         {/* 5. PHOTO MOSAIC STRIP */}
         <section
           aria-label="Export Commodity and Logistics Gallery"
-          className="bg-surface py-2xl border-b border-outline-variant/40"
+          className="bg-surface py-2xl border-b border-outline-variant/40 overflow-hidden"
         >
           <div className="max-w-[1680px] mx-auto px-lg lg:px-xl">
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-md">
-              {MOSAIC_IMAGES.map((img, idx) => (
-                <div key={idx} className="rounded-lg overflow-hidden aspect-square shadow-sm">
-                  <img src={img.src} alt={img.alt} className="w-full h-full object-cover" />
+            <div className="relative overflow-hidden">
+              <div className="flex w-max animate-mosaic-marquee">
+                <div className="flex gap-md pr-md shrink-0">
+                  {MOSAIC_IMAGES.map((img, idx) => (
+                    <div
+                      key={`mosaic-a-${idx}`}
+                      className="w-36 sm:w-44 lg:w-48 rounded-lg overflow-hidden aspect-square shadow-sm shrink-0"
+                    >
+                      <img src={img.src} alt={img.alt} className="w-full h-full object-cover" />
+                    </div>
+                  ))}
                 </div>
-              ))}
+                <div className="flex gap-md pr-md shrink-0" aria-hidden="true">
+                  {MOSAIC_IMAGES.map((img, idx) => (
+                    <div
+                      key={`mosaic-b-${idx}`}
+                      className="w-36 sm:w-44 lg:w-48 rounded-lg overflow-hidden aspect-square shadow-sm shrink-0"
+                    >
+                      <img src={img.src} alt="" className="w-full h-full object-cover" />
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -398,7 +415,7 @@ export function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
-              {HOW_WE_WORK.map((step, index) => (
+              {HOW_WE_WORK.map((step) => (
                 <div
                   key={step.title}
                   className="bg-surface rounded-lg p-xl shadow-[0_8px_30px_rgba(11,42,91,0.06)] border border-outline-variant/50 flex flex-col gap-md h-full"
@@ -412,14 +429,12 @@ export function HomePage() {
                         {step.icon}
                       </span>
                     </span>
-                    {index < HOW_WE_WORK.length - 1 && (
-                      <span
-                        className="material-symbols-outlined text-outline hidden lg:inline-block"
-                        aria-hidden="true"
-                      >
-                        arrow_forward
-                      </span>
-                    )}
+                    <span
+                      className="material-symbols-outlined text-outline hidden lg:inline-block"
+                      aria-hidden="true"
+                    >
+                      arrow_forward
+                    </span>
                   </div>
                   <h3 className="font-title text-title-lg text-primary">{step.title}</h3>
                   <p className="font-body text-body-sm text-on-surface-variant text-pretty">

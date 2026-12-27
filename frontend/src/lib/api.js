@@ -1,24 +1,47 @@
-/**
- * MOCK API MODULE — No backend connected yet.
- * All functions simulate async network requests with validation and latency.
- */
-
-const MOCK_DELAY_MS = 650
-
-function wait(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
-}
+const ENQUIRY_ENDPOINT = '/api/enquiry'
 
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
 }
 
 /**
- * MOCK API: Submit main Home "Request a Quote" enquiry form.
+ * Submit an enquiry payload to the Netlify Function at POST /api/enquiry.
+ */
+export async function submitEnquiry(payload) {
+  const idempotencyKey =
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}`
+
+  const res = await fetch(ENQUIRY_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Idempotency-Key': idempotencyKey,
+    },
+    body: JSON.stringify(payload),
+  })
+
+  let data = null
+  try {
+    data = await res.json()
+  } catch {
+    data = null
+  }
+
+  if (!res.ok) {
+    throw new Error(
+      data?.error || 'Unable to submit your enquiry right now. Please try again shortly.'
+    )
+  }
+
+  return data
+}
+
+/**
+ * Home "Request a Quote" enquiry form submission.
  */
 export async function submitQuoteEnquiry(payload) {
-  await wait(MOCK_DELAY_MS)
-
   if (!payload.name?.trim()) {
     throw new Error('Please enter your full name.')
   }
@@ -44,20 +67,13 @@ export async function submitQuoteEnquiry(payload) {
     throw new Error('Please provide at least 10 characters in your message.')
   }
 
-  return {
-    ok: true,
-    mock: true,
-    referenceId: `AT-${Date.now().toString().slice(-6)}`,
-    message: 'Thank you for your enquiry. Our export team in Hyderabad will respond shortly.',
-  }
+  return submitEnquiry(payload)
 }
 
 /**
- * MOCK API: Submit Steel Straps 7-field enquiry form.
+ * Steel Straps 7-field enquiry form submission.
  */
 export async function submitSteelEnquiry(payload) {
-  await wait(MOCK_DELAY_MS)
-
   if (!payload.name?.trim()) {
     throw new Error('Please enter your full name.')
   }
@@ -76,24 +92,20 @@ export async function submitSteelEnquiry(payload) {
   if (!payload.quantity?.trim()) {
     throw new Error('Please enter the required quantity.')
   }
-  if (!payload.message?.trim()) {
-    throw new Error('Please share your strap dimensions and requirements.')
+  if (!payload.message?.trim() || payload.message.trim().length < 10) {
+    throw new Error('Please provide at least 10 characters in your message.')
   }
 
-  return {
-    ok: true,
-    mock: true,
-    referenceId: `AT-${Date.now().toString().slice(-6)}`,
-    message: 'Thank you for your enquiry. Our steel strapping export desk will respond shortly.',
-  }
+  return submitEnquiry({
+    ...payload,
+    product: payload.product || 'High Tensile Steel Straps',
+  })
 }
 
 /**
- * MOCK API: Submit category-specific enquiry form.
+ * Category-page inline enquiry form submission (Sea & Aquatic, Horticulture, Fertilizers, Nutrition, Agri Foods).
  */
 export async function submitCategoryEnquiry(payload) {
-  await wait(MOCK_DELAY_MS)
-
   if (!payload.name?.trim()) {
     throw new Error('Please enter your full name.')
   }
@@ -107,20 +119,13 @@ export async function submitCategoryEnquiry(payload) {
     throw new Error('Please specify your destination port or order volume.')
   }
 
-  const deskLabelMap = {
-    steel: 'steel strapping',
-    fertilizers: 'agricultural',
-    nutrition: 'nutrition and healthcare',
-    seafood: 'seafood',
-    horticulture: 'horticultural',
-    agrifoods: 'processed and agri foods',
-  }
-  const deskLabel = deskLabelMap[payload.categoryGroup] || 'export'
-
-  return {
-    ok: true,
-    mock: true,
-    referenceId: `AT-${Date.now().toString().slice(-6)}`,
-    message: `Thank you for your enquiry. Our ${deskLabel} export desk will respond shortly.`,
-  }
+  return submitEnquiry({
+    name: payload.name,
+    email: payload.email,
+    product: payload.product,
+    quantity: payload.destination,
+    message: `Category enquiry (${payload.categoryGroup || 'export'}) for ${payload.product.trim()}. Destination / Volume: ${payload.destination.trim()}`,
+    website: payload.website,
+    formLoadedAt: payload.formLoadedAt,
+  })
 }

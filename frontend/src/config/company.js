@@ -14,5 +14,10 @@ export const COMPANY = {
   emailHref: 'mailto:tradingastron@gmail.com',
   whatsappHref: 'https://wa.me/918885556565',
   mapUrl: 'https://maps.app.goo.gl/Lr65snKEUUPE29C39',
+  social: {
+    linkedin: '',
+    instagram: '',
+    facebook: '',
+  },
   copyright: '© 2026 ASTRON TRADING CO. All rights reserved.',
 }

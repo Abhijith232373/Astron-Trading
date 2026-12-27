@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { IMAGES } from '../../assets/assets'
 import { COMPANY } from '../../config/company'
 import { CategoryPageLayout } from '../../components/CategoryPageLayout'
@@ -10,6 +10,7 @@ import {
 } from './steelStrapsData'
 
 export function SteelStrapsPage() {
+  const [formLoadedAt, setFormLoadedAt] = useState(() => Date.now())
   const [form, setForm] = useState({
     name: '',
     company: '',
@@ -18,9 +19,19 @@ export function SteelStrapsPage() {
     country: '',
     quantity: '',
     message: '',
+    website: '',
   })
   const [status, setStatus] = useState('idle')
   const [feedback, setFeedback] = useState('')
+
+  useEffect(() => {
+    if (status !== 'success') return undefined
+    const timer = setTimeout(() => {
+      setStatus('idle')
+      setFeedback('')
+    }, 10000)
+    return () => clearTimeout(timer)
+  }, [status])
 
   function handleSelectSteelItem(productTitle) {
     setForm((prev) => ({
@@ -33,10 +44,14 @@ export function SteelStrapsPage() {
 
   async function handleSubmit(e) {
     e.preventDefault()
+    if (status === 'loading') return
     setStatus('loading')
     setFeedback('')
     try {
-      const res = await submitSteelEnquiry(form)
+      const res = await submitSteelEnquiry({
+        ...form,
+        formLoadedAt,
+      })
       setStatus('success')
       setFeedback(res.message)
       setForm({
@@ -47,7 +62,9 @@ export function SteelStrapsPage() {
         country: '',
         quantity: '',
         message: '',
+        website: '',
       })
+      setFormLoadedAt(Date.now())
     } catch (err) {
       setStatus('error')
       setFeedback(err.message || 'Unable to submit enquiry. Please try again.')
@@ -144,6 +161,16 @@ export function SteelStrapsPage() {
               noValidate
               className="bg-surface text-on-surface rounded-lg p-xl shadow-[0_12px_36px_rgba(0,0,0,0.18)] flex flex-col gap-md"
             >
+              <input
+                type="text"
+                name="website"
+                value={form.website}
+                onChange={(e) => setForm({ ...form, website: e.target.value })}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
                 <label className="flex flex-col gap-xs">
                   <span className="font-label text-label-md text-primary">Name</span>
